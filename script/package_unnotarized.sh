@@ -8,7 +8,9 @@ set -euo pipefail
 # upstream, notarized path.
 #
 # Usage: script/package_unnotarized.sh <version, e.g. 1.0.0>
-# Output: dist/unnotarized/SlimUsage-<version>.dmg and its .sha256, plus dSYMs. Publishes nothing.
+# Output: dist/unnotarized/SlimUsage-<version>.dmg and its .sha256. Publishes nothing.
+# The dSYMs go to dist/symbols/<version> and later builds keep them: a version's crash reports can only
+# be read with the symbols of that exact build.
 
 VERSION="${1:?usage: script/package_unnotarized.sh <version>}"
 [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "bad version: $VERSION" >&2; exit 1; }
@@ -18,12 +20,18 @@ cd "$ROOT_DIR"
 MIN_SYSTEM_VERSION="15.0"
 OUT="$ROOT_DIR/dist/unnotarized"
 SCRATCH="$ROOT_DIR/.build/unnotarized"
+SYMBOLS="$ROOT_DIR/dist/symbols/$VERSION"
 APP="$OUT/SlimUsage.app"
 RES="$APP/Contents/Resources"
 BIN="$APP/Contents/MacOS/SlimUsage"
 CLI="$APP/Contents/Helpers/slimusage"
 DMG="$OUT/SlimUsage-$VERSION.dmg"
 ENTITLEMENTS="$ROOT_DIR/script/SlimUsage.unnotarized.entitlements.plist"
+
+if [ -e "$SYMBOLS" ]; then
+  echo "$SYMBOLS already exists. If $VERSION was never published, delete that folder and run again." >&2
+  exit 1
+fi
 
 # The prefix map keeps the builder's home folder out of the shipped binaries.
 BUILD_ARGS=(-c release --arch arm64 --arch x86_64 --scratch-path "$SCRATCH"
@@ -41,7 +49,7 @@ install_name_tool -add_rpath "@executable_path/../Frameworks" "$CLI"
 vtool -set-build-version macos "$MIN_SYSTEM_VERSION" 26.0 -replace -output "$BIN.tmp" "$BIN"
 mv "$BIN.tmp" "$BIN"
 chmod +x "$BIN" "$CLI"
-dsymutil "$BIN" -o "$OUT/dSYMs/SlimUsage.app.dSYM"
+dsymutil "$BIN" -o "$OUT/SlimUsage.app.dSYM"
 strip -S -x "$BIN" "$CLI"
 for binary in "$BIN" "$CLI"; do
   archs="$(lipo -archs "$binary")"
@@ -102,4 +110,8 @@ ditto "$APP" "$STAGE/SlimUsage.app"
 ln -s /Applications "$STAGE/Applications"
 hdiutil create -volname SlimUsage -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
 (cd "$OUT" && shasum -a 256 "$(basename "$DMG")" | tee "$(basename "$DMG").sha256")
+# Last, so a failed build leaves nothing behind that blocks the next try.
+mkdir -p "$SYMBOLS"
+mv "$OUT/SlimUsage.app.dSYM" "$SYMBOLS/"
 echo "==> $DMG"
+echo "==> symbols: $SYMBOLS"

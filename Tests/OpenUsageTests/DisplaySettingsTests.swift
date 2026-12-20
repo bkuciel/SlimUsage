@@ -16,7 +16,7 @@ final class DisplaySettingsTests: QuietWindowTestCase {
 
     func testDisplayStartsWithUsageAndResetSettings() async throws {
         try await assertHeadingsAndPickers(.display, [
-            "Usage", WidgetDisplayMode.remaining.label, ResetDisplayMode.relative.label,
+            "Usage", WidgetDisplayMode.used.label, ResetDisplayMode.relative.label,
             "Menu Bar", "Percentages", "3", "Unify Accounts",
         ])
     }

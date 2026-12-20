@@ -51,7 +51,7 @@ final class PriorityDashboardTests: QuietWindowTestCase {
         XCTAssertNil(hosted.defaults.string(forKey: "meterStyle"))
 
         click(CGPoint(x: hosted.host.bounds.maxX - 40, y: 90), hosted.window, hosted.host)
-        try await waitUntil { hosted.defaults.string(forKey: "meterStyle") == WidgetDisplayMode.used.rawValue }
+        try await waitUntil { hosted.defaults.string(forKey: "meterStyle") == WidgetDisplayMode.remaining.rawValue }
     }
 
     func testCustomizingKeepsTheSameReadingInView() async throws {

@@ -37,12 +37,12 @@ final class CapyProviderTests: XCTestCase {
         await store.refreshAll()
         let lines = try XCTUnwrap(store.accounts(in: layout.displayGroups).first).lines
 
-        XCTAssertEqual(lines.prefix(3).map(\.data.amountText), ["35% left", "72% left", "48% left"])
+        XCTAssertEqual(lines.prefix(3).map(\.data.amountText), ["65% used", "28% used", "52% used"])
         let barText = lines.prefix(3).map { line -> String? in
             guard case .bar(_, _, let value, _, _) = line.data.dashboardRow(now: now).mark else { return nil }
             return value
         }
-        XCTAssertEqual(barText, ["35%", "72%", "48%"], "the bar shows the percent alone, like every meter, so it fits its column")
+        XCTAssertEqual(barText, ["65%", "28%", "52%"], "the bar shows the percent alone, like every meter, so it fits its column")
         XCTAssertEqual(lines.prefix(3).map { $0.data.compactResetText(now: now) }, ["19d 14h", "6d 14h", "19d 14h"])
         XCTAssertEqual(lines.suffix(3).map(\.data.unboundedDetail), ["$0 · 0 tokens", "$26.25 · 9.5M tokens", "$26.25 · 9.5M tokens"])
         let last30 = try XCTUnwrap(store.usageBreakdown(for: try XCTUnwrap(lines.last).descriptor))
@@ -50,7 +50,7 @@ final class CapyProviderTests: XCTestCase {
         XCTAssertEqual(last30.models(by: .cost).map(\.dollars), [25.25])
         XCTAssertEqual(last30.tokenParts.map(\.title), ["Cache Read", "Input", "Cache Write", "Output"])
         XCTAssertTrue(last30.tokenPartsFillTotal)
-        store.meterStyle = .used
+        store.meterStyle = .remaining
         XCTAssertEqual(store.menuBarItems(using: layout).map(\.value), ["$111.55"])
     }
 
@@ -69,7 +69,7 @@ final class CapyProviderTests: XCTestCase {
         let credits = try XCTUnwrap(store.accounts(in: layout.displayGroups).first?.lines.first)
 
         XCTAssertTrue(credits.data.isSpent)
-        XCTAssertEqual(credits.data.amountText, "0% left")
+        XCTAssertEqual(credits.data.amountText, "100% used")
         XCTAssertEqual(credits.data.compactResetText(now: now), "19d 14h")
         XCTAssertEqual(store.menuBarItems(using: layout).map(\.value), ["-$3.25"])
         let snapshot = try XCTUnwrap(store.snapshots[runtime.provider.id])

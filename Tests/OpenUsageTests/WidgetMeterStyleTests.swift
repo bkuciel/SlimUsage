@@ -13,6 +13,7 @@ final class WidgetMeterStyleTests: XCTestCase {
         for item in cases {
             let (store, descriptor) = await makeStore(format: item.format, used: item.used, limit: item.limit)
 
+            store.meterStyle = .remaining
             let remaining = store.data(for: descriptor)
             XCTAssertEqual(remaining.valueText, item.remaining, item.name)
             XCTAssertEqual(barValue(remaining.dashboardRow()), item.remaining, item.name)
@@ -50,12 +51,12 @@ final class WidgetMeterStyleTests: XCTestCase {
         let defaults = isolatedDefaults()
 
         let store = WidgetDataStore.forTesting([], defaults: defaults)
-        XCTAssertEqual(store.meterStyle, .remaining)
+        XCTAssertEqual(store.meterStyle, .used)
 
-        store.meterStyle = .used
+        store.meterStyle = .remaining
 
         let reloaded = WidgetDataStore.forTesting([], defaults: defaults)
-        XCTAssertEqual(reloaded.meterStyle, .used)
+        XCTAssertEqual(reloaded.meterStyle, .remaining)
     }
 
     private func barValue(_ row: DashboardRowModel) -> String? {

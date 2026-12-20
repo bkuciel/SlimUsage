@@ -22,7 +22,7 @@ Provider, model, plan, and organization names show as the provider reports them.
 
 ## Usage display
 
-- **Show Usage As.** `48% used` or `52% left`, on the dashboard and in the menu bar.
+- **Show Usage As.** `48% used` or `52% left`, on the dashboard and in the menu bar. **Used** by default.
 - **Reset Times.** `Resets 3h 25m` or `Resets Wed 4:00 PM`.
 - **Pace Marks.** A tick on each bar and Priority ring where usage would be at an even pace through
   the window. Off by default.
