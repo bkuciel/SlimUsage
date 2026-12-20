@@ -6,8 +6,8 @@ import Observation
 @MainActor
 @Observable
 final class DevelopmentDataMode {
-    static let normalBundleID = "com.robinebers.openusage.dev"
-    static let demoBundleID = "com.robinebers.openusage.dev.demo"
+    static let normalBundleID = "io.github.bkuciel.slimusage.dev"
+    static let demoBundleID = "io.github.bkuciel.slimusage.dev.demo"
 
     let isAvailable: Bool
     let isOn: Bool
@@ -48,7 +48,7 @@ final class DevelopmentDataMode {
         errorMessage = nil
         defer { isSwitching = false }
 
-        let name = enabled ? "OpenUsage Demo.app" : "OpenUsage.app"
+        let name = enabled ? "SlimUsage Demo.app" : "SlimUsage.app"
         let destination = bundleURL.deletingLastPathComponent().appendingPathComponent(name, isDirectory: true)
         let expectedID = enabled ? Self.demoBundleID : Self.normalBundleID
         guard bundleURL.pathExtension == "app", identifierOfBundle(destination) == expectedID else {
@@ -60,7 +60,7 @@ final class DevelopmentDataMode {
             terminate()
         } catch {
             AppLog.error(.lifecycle, "cannot switch development data mode: \(error.logDescription)")
-            errorMessage = "OpenUsage couldn't open the other development app. Your current app is still running. Try again."
+            errorMessage = "SlimUsage couldn't open the other development app. Your current app is still running. Try again."
         }
     }
 

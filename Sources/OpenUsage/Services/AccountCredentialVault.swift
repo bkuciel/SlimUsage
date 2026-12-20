@@ -35,7 +35,7 @@ enum CredentialVaultError: UserFacingError {
 }
 
 struct KeychainCredentialVault: CredentialVault {
-    static let service = "com.robinebers.openusage.accounts"
+    static let service = "io.github.bkuciel.slimusage.accounts"
     private let items = KeychainItems(service: service)
 
     func load(_ id: UUID) throws -> AccountCredential? {
@@ -116,7 +116,7 @@ enum KeychainVaultError: UserFacingError {
         switch self {
         case .status(let status):
             let reason = SecCopyErrorMessageString(status, nil) as String? ?? "error \(status)"
-            return "OpenUsage couldn't use its Keychain item for this account (\(reason))."
+            return "SlimUsage couldn't use its Keychain item for this account (\(reason))."
         }
     }
 }

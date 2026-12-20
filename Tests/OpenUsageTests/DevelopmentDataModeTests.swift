@@ -17,7 +17,7 @@ final class DevelopmentDataModeTests: XCTestCase {
     private func makeMode(
         from source: String? = DevelopmentDataMode.normalBundleID,
         to destination: String? = DevelopmentDataMode.demoBundleID,
-        bundle: String = "OpenUsage.app",
+        bundle: String = "SlimUsage.app",
         open: @escaping @MainActor () async throws -> Void = {}
     ) -> DevelopmentDataMode {
         DevelopmentDataMode(
@@ -42,7 +42,7 @@ final class DevelopmentDataModeTests: XCTestCase {
         await held.waitUntilHeld()
 
         XCTAssertTrue(mode.isSwitching)
-        XCTAssertEqual(launches, [appDirectory.appendingPathComponent("OpenUsage Demo.app", isDirectory: true)])
+        XCTAssertEqual(launches, [appDirectory.appendingPathComponent("SlimUsage Demo.app", isDirectory: true)])
         XCTAssertEqual(terminations, 0, "the current app must survive until its replacement opens")
 
         await held.release()
@@ -54,18 +54,18 @@ final class DevelopmentDataModeTests: XCTestCase {
     }
 
     func testSwitchingOffReturnsToTheNormalDevelopmentAppWithoutADemoArgument() async {
-        let mode = makeMode(from: demo, to: normal, bundle: "OpenUsage Demo.app")
+        let mode = makeMode(from: demo, to: normal, bundle: "SlimUsage Demo.app")
 
         XCTAssertTrue(mode.isOn)
         await mode.switchToSampleData(false)
 
-        XCTAssertEqual(launches, [appDirectory.appendingPathComponent("OpenUsage.app", isDirectory: true)])
+        XCTAssertEqual(launches, [appDirectory.appendingPathComponent("SlimUsage.app", isDirectory: true)])
         XCTAssertEqual(terminations, 1)
         XCTAssertNil(mode.errorMessage)
     }
 
     func testARequestThatCannotOrNeedNotSwitchOpensAndQuitsNothing() async {
-        let production = "com.robinebers.openusage"
+        let production = "io.github.bkuciel.slimusage"
         let cases: [(name: String, source: String?, destination: String?, sampleData: Bool, isAvailable: Bool, reportsAnError: Bool)] = [
             ("no app at the destination", normal, nil, true, true, true),
             ("the production app at the destination", normal, production, true, true, true),

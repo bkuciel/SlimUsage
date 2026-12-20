@@ -371,7 +371,7 @@ final class WidgetDataStore {
         let backoff = backoffs[providerID]
         if let backoff, backoff.providerAsked, date < backoff.retryAt {
             let name = providersByID[providerID]?.provider.displayName ?? String(localized: "The provider")
-            return String(localized: "\(name) asked OpenUsage to wait. Retrying at \(Formatters.compactClock(backoff.retryAt, now: date)).")
+            return String(localized: "\(name) asked SlimUsage to wait. Retrying at \(Formatters.compactClock(backoff.retryAt, now: date)).")
         }
         if let snapshot = snapshots[providerID], snapshot.isStale(at: date),
            let duration = Formatters.duration(from: snapshot.refreshedAt, to: date) {

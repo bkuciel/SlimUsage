@@ -1,9 +1,9 @@
-# OpenUsage
+# SlimUsage
 
 ## What's different in this fork
 
-This is an unofficial fork of [robinebers/openusage](https://github.com/robinebers/openusage). It adds
-compact menu bar styles, so your limits take up to two-thirds less space.
+SlimUsage is an unofficial fork of [OpenUsage](https://github.com/robinebers/openusage) by Robin Ebers. It
+isn't made, endorsed, or supported by the OpenUsage team. It adds compact menu bar styles, so your limits take up to two-thirds less space.
 
 Each screenshot shows the same readings: Claude Session and Weekly, and Grok Weekly.
 
@@ -25,14 +25,16 @@ Homebrew and the releases page install the original app, without these styles. T
 fork with Xcode installed:
 
 ```sh
-git clone https://github.com/bkuciel/openusage.git
-cd openusage
+git clone https://github.com/bkuciel/SlimUsage.git
+cd SlimUsage
 ./script/build_and_run.sh
 ```
 
 More in [Menu bar → Style](docs/menu-bar.md#style).
 
 ## About OpenUsage
+
+From here on, this is the original project's README.
 
 Track your AI coding subscriptions from the macOS menu bar.
 The dashboard opens above the current app’s windows.

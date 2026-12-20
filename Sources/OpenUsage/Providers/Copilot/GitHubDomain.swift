@@ -7,7 +7,7 @@ enum GitHubDomain: Hashable, Sendable {
     /// A `<name>.ghe.com` domain.
     case enterprise(String)
 
-    static let invalidMessage = String(localized: "OpenUsage works with GitHub Enterprise on GHE.com. Enter an address like octocorp.ghe.com.")
+    static let invalidMessage = String(localized: "SlimUsage works with GitHub Enterprise on GHE.com. Enter an address like octocorp.ghe.com.")
 
     static let invalidSavedMessage: LocalizedStringResource = "This Copilot account’s saved domain isn’t a GHE.com address. Remove the account and add it again."
 

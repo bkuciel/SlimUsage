@@ -8,7 +8,7 @@ struct UpdateBannerCard: View {
         DashboardBannerCard(
             symbol: "arrow.down.circle",
             title: Text("Update Available"),
-            message: Text("OpenUsage \(version) is ready to download."),
+            message: Text("SlimUsage \(version) is ready to download."),
             action: Button("Install Update") { updater.checkForUpdates() },
             dismiss: { withAnimation(Motion.spring) { updater.availableUpdateVersion = nil } }
         )

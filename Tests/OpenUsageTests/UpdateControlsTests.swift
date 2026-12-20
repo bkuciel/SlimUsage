@@ -15,7 +15,7 @@ final class UpdateControlsTests: QuietWindowTestCase {
             updater.canCheckForUpdates = canCheck
             let items = try await optionsMenuItems(updater: updater)
             XCTAssertEqual(items.map(\.title), [
-                "Accounts", "Settings", "", "Check for Updates…", "", "Report an Issue…", "About OpenUsage", "Quit OpenUsage",
+                "Accounts", "Settings", "", "Check for Updates…", "", "Report an Issue…", "About SlimUsage", "Quit SlimUsage",
             ])
             XCTAssertEqual(items[3].isEnabled, canCheck, "Check for Updates… follows canCheckForUpdates (\(canCheck))")
         }
@@ -47,7 +47,7 @@ final class UpdateControlsTests: QuietWindowTestCase {
         let observer = NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: nil) { note in
             nonisolated(unsafe) let object = note.object
             MainActor.assumeIsolated {
-                guard let menu = object as? NSMenu, menu.items.contains(where: { $0.title == "Quit OpenUsage" }) else { return }
+                guard let menu = object as? NSMenu, menu.items.contains(where: { $0.title == "Quit SlimUsage" }) else { return }
                 items = menu.items
                 nonisolated(unsafe) let tracked = menu
                 RunLoop.main.perform(inModes: [.eventTracking, .default]) {

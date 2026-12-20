@@ -1,10 +1,10 @@
 # Architecture
 
-OpenUsage is a SwiftPM package with three targets:
+SlimUsage is a SwiftPM package with three targets:
 
 - `OpenUsage`: the library, where everything lives.
 - `OpenUsageApp`: a thin executable.
-- `OpenUsageCLI`: the `openusage` command, shipped at `Contents/Helpers/openusage`.
+- `OpenUsageCLI`: the `slimusage` command, shipped at `Contents/Helpers/slimusage`.
 
 It uses Swift 6 with strict concurrency, and SwiftUI inside an AppKit status item and panel.
 
@@ -113,7 +113,7 @@ shares in-flight reads and applies a 60-second cache window without forcing a fu
 
 - `UpdaterController` wraps Sparkle. Only `script/release.sh` writes `SUFeedURL`, so dev builds never
   check for updates. See [Updates](updates.md).
-- `PostHogTelemetrySink` sends the anonymous daily ping, crash reports, and optional daily account
-  counts by provider. Events name providers, never accounts. See [Privacy](privacy.md).
+- `PostHogTelemetrySink` sends the anonymous daily ping, account counts by provider, and crash
+  reports, only after the user turns telemetry on. Events name providers, never accounts. See [Privacy](privacy.md).
 - `AppLog` writes to unified logging (subsystem `OpenUsage`). It drops lines below the level set in
   Settings and redacts every message with `LogRedaction`. See [Debugging](debugging.md).

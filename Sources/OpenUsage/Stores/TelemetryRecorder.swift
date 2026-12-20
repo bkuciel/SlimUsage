@@ -52,14 +52,17 @@ final class TelemetryRecorder {
         self.defaults = defaults
         self.snapshot = snapshot
         self.now = now
+        sink.setEnabled(isEnabled)
     }
 
-    var isEnabled: Bool { defaults.bool(forKey: Self.enabledKey, default: true) }
+    /// Covers everything telemetry sends, crash reports included. Off until the user turns it on.
+    var isEnabled: Bool { defaults.bool(forKey: Self.enabledKey, default: false) }
 
     func setEnabled(_ enabled: Bool) {
         guard isEnabled != enabled else { return }
         defaults.set(enabled, forKey: Self.enabledKey)
-        AppLog.info(.config, "optional analytics \(enabled ? "enabled" : "disabled") by user")
+        AppLog.info(.config, "analytics \(enabled ? "enabled" : "disabled") by user")
+        sink.setEnabled(enabled)
     }
 
     var installID: String {
@@ -70,9 +73,10 @@ final class TelemetryRecorder {
     }
 
     func tick() {
+        guard isEnabled else { return }
         let today = Self.dayString(now())
         let sendActive = defaults.string(forKey: Self.activeDayKey) != today
-        let sendProviderAccounts = isEnabled && defaults.string(forKey: Self.providerAccountsDayKey) != today
+        let sendProviderAccounts = defaults.string(forKey: Self.providerAccountsDayKey) != today
         guard sendActive || sendProviderAccounts else { return }
         let config = snapshot()
 

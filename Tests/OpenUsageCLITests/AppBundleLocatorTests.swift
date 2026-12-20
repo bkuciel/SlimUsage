@@ -4,7 +4,7 @@ import XCTest
 final class AppBundleLocatorTests: XCTestCase {
     func testFindsContainingAppThroughHelperSymlink() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let app = root.appendingPathComponent("OpenUsage.app")
+        let app = root.appendingPathComponent("SlimUsage.app")
         let contents = app.appendingPathComponent("Contents")
         let helpers = contents.appendingPathComponent("Helpers")
         let bin = root.appendingPathComponent("bin")
@@ -33,7 +33,7 @@ final class AppBundleLocatorTests: XCTestCase {
             executableURL: FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID().uuidString)/openusage")
         )
 
-        XCTAssertEqual(located.bundleIdentifier, "com.robinebers.openusage")
+        XCTAssertEqual(located.bundleIdentifier, "io.github.bkuciel.slimusage")
         XCTAssertNil(located.version)
     }
 }

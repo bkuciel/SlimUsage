@@ -36,8 +36,8 @@ final class DisplaySettingsTests: QuietWindowTestCase {
                 "Over 50% left a day before its reset",
             ]),
             (.advanced, [
-                "Hide usage and account names from screen recordings", "Share additional anonymous usage stats that tell the team where to improve.",
-                "Adds a global openusage command that prints the usage the app last fetched.", "How much detail OpenUsage writes to the macOS log. Choose Debug while you reproduce a problem.",
+                "Hide usage and account names from screen recordings", "Share an anonymous daily ping, account counts by provider, and crash reports. Nothing is sent while this is off.",
+                "Adds a global slimusage command that prints the usage the app last fetched.", "How much detail SlimUsage writes to the macOS log. Choose Debug while you reproduce a problem.",
             ]),
         ]
         for (tab, explainers) in tabs { try await assertExplainedByInfoIcons(tab, explainers) }

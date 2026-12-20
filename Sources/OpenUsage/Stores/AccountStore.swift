@@ -198,7 +198,7 @@ final class AccountStore {
                     guard try self.credential(for: account.id)?.identity == identity else { continue }
                 } catch {
                     AppLog.error(.auth, "\(account.cardID) could not check its Keychain item for a duplicate sign-in: \(error.logDescription)")
-                    throw ProviderError.unavailable("OpenUsage couldn't check the saved sign-in for \(account.kind.accountNameResource(account.label)). Check Keychain access and try again.")
+                    throw ProviderError.unavailable("SlimUsage couldn't check the saved sign-in for \(account.kind.accountNameResource(account.label)). Check Keychain access and try again.")
                 }
             }
             throw ProviderError.unavailable("This account is already added as \(account.kind.accountNameResource(account.label)).")
@@ -288,7 +288,7 @@ final class AccountStore {
         didChange?()
         if let failure = failures.first {
             AppLog.error(LogTag.auth("cliproxy"), "could not save \(failures.count) of \(hub.host)'s logins in the Keychain: \(failure.logDescription)")
-            throw ProviderError.unavailable("OpenUsage couldn’t save this hub’s logins in the Keychain. It tries again when Accounts opens.")
+            throw ProviderError.unavailable("SlimUsage couldn’t save this hub’s logins in the Keychain. It tries again when Accounts opens.")
         }
     }
 

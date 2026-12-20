@@ -43,7 +43,7 @@ enum AppLog {
     private nonisolated(unsafe) static var loggers: [String: Logger] = [:]
 
     static func bootstrap() {
-        info(.config, "OpenUsage \(AppInfo.version) starting")
+        info(.config, "SlimUsage \(AppInfo.version) starting")
     }
 
     static func error(_ tag: String, _ message: @autoclosure () -> String) { emit(.error, tag, message) }

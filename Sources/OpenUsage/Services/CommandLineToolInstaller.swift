@@ -29,8 +29,8 @@ final class CommandLineToolInstaller {
 
     init(
         sourcePath: String = Bundle.main.bundleURL
-            .appendingPathComponent("Contents/Helpers/openusage").path,
-        destinationPath: String = "/usr/local/bin/openusage",
+            .appendingPathComponent("Contents/Helpers/slimusage").path,
+        destinationPath: String = "/usr/local/bin/slimusage",
         performPrivileged: @escaping @MainActor (Operation, String, String) -> OperationResult = CommandLineToolInstaller.runPrivileged
     ) {
         self.sourcePath = sourcePath
@@ -52,11 +52,11 @@ final class CommandLineToolInstaller {
         refreshStatus()
         guard status != .installed else { return }
         guard status != .conflict else {
-            errorMessage = String(localized: "\(destinationPath) already exists and wasn't installed by OpenUsage.")
+            errorMessage = String(localized: "\(destinationPath) already exists and wasn't installed by SlimUsage.")
             return
         }
         guard FileManager.default.isExecutableFile(atPath: sourcePath) else {
-            errorMessage = String(localized: "The bundled terminal helper couldn't be found. Reinstall OpenUsage and try again.")
+            errorMessage = String(localized: "The bundled terminal helper couldn't be found. Reinstall SlimUsage and try again.")
             return
         }
         var replacing: String?
@@ -77,9 +77,9 @@ final class CommandLineToolInstaller {
     /// Every OpenUsage installer links the command to `<OpenUsage….app>/Contents/Helpers/openusage`.
     static func isOpenUsageHelper(_ path: String) -> Bool {
         let components = (path as NSString).pathComponents
-        guard components.count >= 4, Array(components.suffix(3)) == ["Contents", "Helpers", "openusage"] else { return false }
+        guard components.count >= 4, Array(components.suffix(3)) == ["Contents", "Helpers", "slimusage"] else { return false }
         let bundle = components[components.count - 4]
-        return bundle.hasPrefix("OpenUsage") && bundle.hasSuffix(".app")
+        return bundle.hasPrefix("SlimUsage") && bundle.hasSuffix(".app")
     }
 
     private func handle(_ result: OperationResult, failure: (LocalizedStringResource) -> LocalizedStringResource) {

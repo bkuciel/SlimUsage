@@ -1,6 +1,6 @@
 # Refreshing
 
-OpenUsage refreshes accounts every 5 minutes. There is no setting for the interval.
+SlimUsage refreshes accounts every 5 minutes. There is no setting for the interval.
 
 A [disabled account](accounts.md#disable-an-account) isn't refreshed by any trigger, including **⌘R**
 and its **Refresh** menu item. Turning it back on refreshes it once unless the provider asked it
@@ -15,7 +15,7 @@ to wait, even if the rate limit arrived while the account was disabled.
 | Adding an account | That account |
 | **⌘R**, or clicking **Next update in …** | Every account, skipping the cache and the wait after a failure |
 | A provider's or an account's **Refresh** menu item | Its accounts, like ⌘R |
-| [`openusage --refresh`](cli.md#refresh-before-printing) | Selected accounts if a reading is missing or at least 60 seconds old. Waits for reads in progress and respects retry waits |
+| [`slimusage --refresh`](cli.md#refresh-before-printing) | Selected accounts if a reading is missing or at least 60 seconds old. Waits for reads in progress and respects retry waits |
 | Claiming a rate-limit reset | That account |
 | Launch, opening Accounts, **⌘R**, and hourly | Each [CLIProxyAPI hub](cliproxyapi.md#staying-in-sync)'s login list. ⌘R reads it before usage |
 | Replacing a hub's management key | Every account from that hub |
@@ -57,11 +57,11 @@ A failed read can delay the next try:
   stays offline.
 - If the Mac had no network path, the account tries again on its own after 2, 4, 8, 16, and 32
   seconds, and isn't flagged meanwhile. This covers the moment after launch when macOS keeps
-  OpenUsage off the local network, so a [hub](cliproxyapi.md) on it can't be reached yet. If every
+  SlimUsage off the local network, so a [hub](cliproxyapi.md) on it can't be reached yet. If every
   retry fails, it counts as a failed refresh.
 - A manual refresh skips the wait.
 
-When a provider rate-limits OpenUsage (HTTP 429, or GitHub's HTTP 403), the account waits as long as
+When a provider rate-limits SlimUsage (HTTP 429, or GitHub's HTTP 403), the account waits as long as
 `Retry-After` asks, up to an hour, or on the doubling schedule. Claude's wait covers every card
 signed in to the same Anthropic login, and survives a relaunch.
 
@@ -69,13 +69,13 @@ Each attempt has a two-minute deadline. If it expires, the account shows "Refres
 120s" and is tried again on a later pass.
 
 Values more than two refresh cycles old get a clock next to the account's name, and the
-[`openusage` command](cli.md) marks them `"stale": true`.
+[`slimusage` command](cli.md) marks them `"stale": true`.
 
 ## Expired sign-ins
 
 The Antigravity CLI manages its own sign-in. Other sign-ins that can be renewed (Claude, ChatGPT,
 Grok, Amp, and OpenCode Console) renew 5 minutes before they expire. Grok Build renews in the last 7 days of
-its 60-day token. If the provider refuses the token anyway (HTTP 401), OpenUsage renews once and
+its 60-day token. If the provider refuses the token anyway (HTTP 401), SlimUsage renews once and
 retries.
 
 If the provider still refuses the token or refuses the renewal, the warning says the sign-in

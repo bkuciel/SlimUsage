@@ -128,7 +128,7 @@ final class AppContainer {
             try Task.checkCancellation()
             guard let current = dataStore.providersByID[providerID] else { return }
             guard current === runtime else {
-                throw ProviderError.unavailable("This account’s sign-in changed while OpenUsage was checking it. Try again.")
+                throw ProviderError.unavailable("This account’s sign-in changed while SlimUsage was checking it. Try again.")
             }
             // A read can renew the sign-in, so what's saved is what the read ended on.
             try accounts.replaceCredential(provisional.load(account.id) ?? credential, for: account.id)

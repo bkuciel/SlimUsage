@@ -41,7 +41,7 @@ extension HubKeyVault {
 }
 
 struct KeychainHubKeyVault: HubKeyVault {
-    static let service = "com.robinebers.openusage.cliproxy-hubs"
+    static let service = "io.github.bkuciel.slimusage.cliproxy-hubs"
     private let items = KeychainItems(service: service)
 
     func load(_ hubID: UUID) throws -> HubKey? {

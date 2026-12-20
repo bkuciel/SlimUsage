@@ -148,7 +148,7 @@ jobs:
         run: ./script/release.sh
 
       # Upload the dSYM produced by release.sh so PostHog can symbolicate crash reports (the in-app
-      # crash autocapture is anonymous and always on; no opt-out covers it; see docs/privacy.md).
+      # crash autocapture is anonymous and opt-in; see docs/privacy.md).
       # posthog-cli is a CI-only build tool (npm), never shipped in the app bundle. Skips with a loud
       # warning when POSTHOG_CLI_API_KEY is unset (e.g. forks), so a missing key never blocks a release;
       # when the key IS set, an upload failure fails the step so we never silently ship unsymbolicated.
@@ -156,8 +156,8 @@ jobs:
         env:
           POSTHOG_CLI_API_KEY: ${{ secrets.POSTHOG_CLI_API_KEY }}
           POSTHOG_CLI_PROJECT_ID: ${{ secrets.POSTHOG_CLI_PROJECT_ID }}
-          # US region, matching TelemetryConfig.host in the app.
-          POSTHOG_CLI_HOST: https://us.i.posthog.com
+          # EU region, matching PostHogTelemetrySink.host in the app.
+          POSTHOG_CLI_HOST: https://eu.posthog.com
           VERSION: ${{ steps.meta.outputs.version }}
         run: |
           if [ -z "${POSTHOG_CLI_API_KEY}" ]; then

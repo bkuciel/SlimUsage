@@ -17,8 +17,8 @@ struct CLIProxyHubClient: Sendable {
         do {
             return try HubLogin.listing(from: response.body)
         } catch {
-            AppLog.error(LogTag.auth("cliproxy"), "\(CLIProxyHub.host(of: url)) sent a login listing OpenUsage can't read")
-            throw ProviderError.unavailable("The CLIProxyAPI hub at \(CLIProxyHub.host(of: url)) sent a login list OpenUsage can't read.")
+            AppLog.error(LogTag.auth("cliproxy"), "\(CLIProxyHub.host(of: url)) sent a login listing SlimUsage can't read")
+            throw ProviderError.unavailable("The CLIProxyAPI hub at \(CLIProxyHub.host(of: url)) sent a login list SlimUsage can't read.")
         }
     }
 
@@ -48,7 +48,7 @@ struct CLIProxyHubClient: Sendable {
             body: try JSONSerialization.data(withJSONObject: payload), timeout: request.timeout + 10, upstream: upstream
         )
         guard let upstreamResponse = Self.unwrap(response.body) else {
-            AppLog.error(LogTag.auth("cliproxy"), "\(link.host) sent an api-call answer OpenUsage can't read")
+            AppLog.error(LogTag.auth("cliproxy"), "\(link.host) sent an api-call answer SlimUsage can't read")
             throw ProviderError.invalidResponse
         }
         return upstreamResponse
@@ -90,7 +90,7 @@ struct CLIProxyHubClient: Sendable {
         let host = CLIProxyHub.host(of: url)
         guard CLIProxyHub.allowsKey(at: url) else {
             AppLog.error(LogTag.auth("cliproxy"), "\(host) is plain http outside this Mac, the local network, and Tailscale; not sending the management key")
-            throw ProviderError.unavailable("Use https for \(host). OpenUsage uses http only for a hub on this Mac, your local network, or Tailscale.")
+            throw ProviderError.unavailable("Use https for \(host). SlimUsage uses http only for a hub on this Mac, your local network, or Tailscale.")
         }
         let response: HTTPResponse
         do {
@@ -116,9 +116,9 @@ struct CLIProxyHubClient: Sendable {
     /// this Mac from as no internet connection, so only the network path's reason tells the two apart.
     static func unreachable(host: String, path: String, error: Error, pathReason: nw_path_unsatisfied_reason_t) -> ProviderError {
         if pathReason == nw_path_unsatisfied_reason_local_network_denied {
-            AppLog.warn(LogTag.auth("cliproxy"), "\(host) \(path) unreachable: macOS denied OpenUsage Local Network access")
+            AppLog.warn(LogTag.auth("cliproxy"), "\(host) \(path) unreachable: macOS denied SlimUsage Local Network access")
             return .unreachable(
-                "macOS is keeping OpenUsage from the CLIProxyAPI hub at \(host). Allow OpenUsage under System Settings → Privacy & Security → Local Network.",
+                "macOS is keeping SlimUsage from the CLIProxyAPI hub at \(host). Allow SlimUsage under System Settings → Privacy & Security → Local Network.",
                 offline: true
             )
         }

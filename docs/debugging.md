@@ -7,8 +7,8 @@
 ./script/build_and_run.sh logs     # launch and stream its log lines
 ```
 
-- The dev bundle id is `com.robinebers.openusage.dev`. It keeps its own settings and Keychain items
-  and runs beside an installed OpenUsage.
+- The dev bundle id is `io.github.bkuciel.slimusage.dev`. It keeps its own settings and Keychain items
+  and runs beside an installed SlimUsage.
 - It has no update feed, so the Updates controls are disabled. It leaves alone the OpenRouter and Z.ai
   keys 0.7.x saved.
 - Only one dev build runs at a time. If one from another folder is running, `run` and `verify` fail
@@ -16,7 +16,7 @@
 
 ## Sample Data (Development Only)
 
-The local build script stages `dist/OpenUsage.app` and `dist/OpenUsage Demo.app`. In the normal dev
+The local build script stages `dist/SlimUsage.app` and `dist/SlimUsage Demo.app`. In the normal dev
 app, turn on **Settings → Advanced → Development → Sample Data**. The switch restarts in the isolated
 demo app. Turn it off to restart the normal dev app with its existing accounts and settings.
 
@@ -30,8 +30,8 @@ demo app. Turn it off to restart the normal dev app with its existing accounts a
   Weekly Reset, two are Fable Resets, and three are a Weekly Reset and two Fable Resets.
 - **Reshuffle**, under Development in the demo app, swaps in a new seed's accounts without a restart.
 - To reproduce a seed, launch the demo with it:
-  `open "dist/OpenUsage Demo.app" --args -DemoSeed 4242`.
-- The demo uses `com.robinebers.openusage.dev.demo` and memory-only credential vaults. Its accounts,
+  `open "dist/SlimUsage Demo.app" --args -DemoSeed 4242`.
+- The demo uses `io.github.bkuciel.slimusage.dev.demo` and memory-only credential vaults. Its accounts,
   layout, and settings reset at each launch. It never reads or changes the normal dev app's or the
   installed app's accounts, settings, or Keychain items.
 - Usage reads and hub calls are blocked, and telemetry is off. Add Account still runs the provider's
@@ -41,7 +41,7 @@ demo app. Turn it off to restart the normal dev app with its existing accounts a
 
 ## Read the logs
 
-OpenUsage logs through unified logging under the subsystem `OpenUsage`, with categories such as
+SlimUsage logs through unified logging under the subsystem `OpenUsage`, with categories such as
 `refresh`, `http`, `auth`, `updates`, and `config`.
 
 ```sh

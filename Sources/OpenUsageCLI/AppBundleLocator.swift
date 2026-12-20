@@ -17,6 +17,6 @@ struct AppBundleLocator: Sendable {
             )
         }
 
-        return AppBundleLocator(bundleIdentifier: "com.robinebers.openusage", version: nil)
+        return AppBundleLocator(bundleIdentifier: "io.github.bkuciel.slimusage", version: nil)
     }
 }

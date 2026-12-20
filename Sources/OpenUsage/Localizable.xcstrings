@@ -44,17 +44,17 @@
         }
       }
     },
-    "%@ already exists and wasn't installed by OpenUsage." : {
+    "%@ already exists and wasn't installed by SlimUsage." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 已存在，且不是由 OpenUsage 安装的。"
+            "value" : "%@ 已存在，且不是由 SlimUsage 安装的。"
           }
         }
       }
     },
-    "%@ asked OpenUsage to wait. Retrying at %@." : {
+    "%@ asked SlimUsage to wait. Retrying at %@." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -124,12 +124,12 @@
         }
       }
     },
-    "%@ points at another copy of OpenUsage. Install points it at this one." : {
+    "%@ points at another copy of SlimUsage. Install points it at this one." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ 指向另一个 OpenUsage 副本。安装会将其指向此副本。"
+            "value" : "%@ 指向另一个 SlimUsage 副本。安装会将其指向此副本。"
           }
         }
       }
@@ -314,12 +314,12 @@
         }
       }
     },
-    "About OpenUsage" : {
+    "About SlimUsage" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关于 OpenUsage"
+            "value" : "关于 SlimUsage"
           }
         }
       }
@@ -384,12 +384,12 @@
         }
       }
     },
-    "Adds a global openusage command that prints the usage the app last fetched." : {
+    "Adds a global slimusage command that prints the usage the app last fetched." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "添加全局 openusage 命令，用于输出 App 最近获取的用量。"
+            "value" : "添加全局 slimusage 命令，用于输出 App 最近获取的用量。"
           }
         }
       }
@@ -1556,12 +1556,12 @@
         }
       }
     },
-    "Help Make OpenUsage Better" : {
+    "Help Make SlimUsage Better" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "帮助改进 OpenUsage"
+            "value" : "帮助改进 SlimUsage"
           }
         }
       }
@@ -1586,12 +1586,12 @@
         }
       }
     },
-    "How much detail OpenUsage writes to the macOS log. Choose Debug while you reproduce a problem." : {
+    "How much detail SlimUsage writes to the macOS log. Choose Debug while you reproduce a problem." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 写入 macOS 日志的详细程度。复现问题时请选择“调试”。"
+            "value" : "SlimUsage 写入 macOS 日志的详细程度。复现问题时请选择“调试”。"
           }
         }
       }
@@ -2106,12 +2106,12 @@
         }
       }
     },
-    "Notifications are off for OpenUsage in %@." : {
+    "Notifications are off for SlimUsage in %@." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 的通知已在“%@”中关闭。"
+            "value" : "SlimUsage 的通知已在“%@”中关闭。"
           }
         }
       }
@@ -2196,12 +2196,12 @@
         }
       }
     },
-    "Open source on [GitHub](https://github.com/robinebers/openusage)" : {
+    "Open source on [GitHub](https://github.com/bkuciel/SlimUsage)" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "开源于 [GitHub](https://github.com/robinebers/openusage)"
+            "value" : "开源于 [GitHub](https://github.com/bkuciel/SlimUsage)"
           }
         }
       }
@@ -2236,112 +2236,112 @@
         }
       }
     },
-    "OpenUsage" : {
+    "SlimUsage" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage"
+            "value" : "SlimUsage"
           }
         }
       }
     },
-    "OpenUsage %@" : {
+    "SlimUsage %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage %@"
+            "value" : "SlimUsage %@"
           }
         }
       }
     },
-    "OpenUsage %@ is ready to download." : {
+    "SlimUsage %@ is ready to download." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage %@ 已可下载。"
+            "value" : "SlimUsage %@ 已可下载。"
           }
         }
       }
     },
-    "OpenUsage couldn't check the saved sign-in for %@. Check Keychain access and try again." : {
+    "SlimUsage couldn't check the saved sign-in for %@. Check Keychain access and try again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法读取 %@ 已保存的登录信息。请检查钥匙串访问权限后重试。"
+            "value" : "SlimUsage 无法读取 %@ 已保存的登录信息。请检查钥匙串访问权限后重试。"
           }
         }
       }
     },
-    "OpenUsage couldn't use its Keychain item for this account (%@)." : {
+    "SlimUsage couldn't use its Keychain item for this account (%@)." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法使用此账户的钥匙串项目（%@）。"
+            "value" : "SlimUsage 无法使用此账户的钥匙串项目（%@）。"
           }
         }
       }
     },
-    "OpenUsage couldn’t create a private Antigravity sign-in folder." : {
+    "SlimUsage couldn’t create a private Antigravity sign-in folder." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法创建 Antigravity 专用登录文件夹。"
+            "value" : "SlimUsage 无法创建 Antigravity 专用登录文件夹。"
           }
         }
       }
     },
-    "OpenUsage couldn’t remove the private Antigravity sign-in folder." : {
+    "SlimUsage couldn’t remove the private Antigravity sign-in folder." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法移除 Antigravity 专用登录文件夹。"
+            "value" : "SlimUsage 无法移除 Antigravity 专用登录文件夹。"
           }
         }
       }
     },
-    "OpenUsage couldn’t save this hub’s logins in the Keychain. It tries again when Accounts opens." : {
+    "SlimUsage couldn’t save this hub’s logins in the Keychain. It tries again when Accounts opens." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法将此 Hub 的登录凭据保存到钥匙串，下次打开“账户”时会自动重试。"
+            "value" : "SlimUsage 无法将此 Hub 的登录凭据保存到钥匙串，下次打开“账户”时会自动重试。"
           }
         }
       }
     },
-    "OpenUsage no longer reads your local accounts automatically. Add back any account you'd like it to track. Even multiple of the same provider!" : {
+    "SlimUsage no longer reads your local accounts automatically. Add back any account you'd like it to track. Even multiple of the same provider!" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 不再自动读取本地账户。请重新添加要监控的账户，同一服务商也支持添加多个！"
+            "value" : "SlimUsage 不再自动读取本地账户。请重新添加要监控的账户，同一服务商也支持添加多个！"
           }
         }
       }
     },
-    "OpenUsage tracks however many accounts you'd like to monitor. Just add them and they'll show right up, even multiple of the same provider!" : {
+    "SlimUsage tracks however many accounts you'd like to monitor. Just add them and they'll show right up, even multiple of the same provider!" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 支持监控任意数量的账户。添加后即可查看用量，同一服务商也支持添加多个！"
+            "value" : "SlimUsage 支持监控任意数量的账户。添加后即可查看用量，同一服务商也支持添加多个！"
           }
         }
       }
     },
-    "OpenUsage works with GitHub Enterprise on GHE.com. Enter an address like octocorp.ghe.com." : {
+    "SlimUsage works with GitHub Enterprise on GHE.com. Enter an address like octocorp.ghe.com." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 支持 GHE.com 上的 GitHub Enterprise。请输入类似 octocorp.ghe.com 的地址。"
+            "value" : "SlimUsage 支持 GHE.com 上的 GitHub Enterprise。请输入类似 octocorp.ghe.com 的地址。"
           }
         }
       }
@@ -2576,12 +2576,12 @@
         }
       }
     },
-    "Quit OpenUsage" : {
+    "Quit SlimUsage" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出 OpenUsage"
+            "value" : "退出 SlimUsage"
           }
         }
       }
@@ -3066,12 +3066,12 @@
         }
       }
     },
-    "Share additional anonymous usage stats that tell the team where to improve." : {
+    "Share an anonymous daily ping, account counts by provider, and crash reports. Nothing is sent while this is off." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共享额外匿名使用统计数据，帮助团队持续改进产品。"
+            "value" : "共享匿名的每日使用信号、各服务商的账户数量和崩溃报告。关闭时不会发送任何数据。"
           }
         }
       }
@@ -3542,12 +3542,12 @@
         }
       }
     },
-    "The CLIProxyAPI hub at %@ sent a login list OpenUsage can't read." : {
+    "The CLIProxyAPI hub at %@ sent a login list SlimUsage can't read." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenUsage 无法解析 CLIProxyAPI Hub（%@）返回的登录列表。"
+            "value" : "SlimUsage 无法解析 CLIProxyAPI Hub（%@）返回的登录列表。"
           }
         }
       }
@@ -3562,12 +3562,12 @@
         }
       }
     },
-    "The bundled terminal helper couldn't be found. Reinstall OpenUsage and try again." : {
+    "The bundled terminal helper couldn't be found. Reinstall SlimUsage and try again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "找不到内置的终端助手。请重新安装 OpenUsage 后再试。"
+            "value" : "找不到内置的终端助手。请重新安装 SlimUsage 后再试。"
           }
         }
       }
@@ -3582,12 +3582,12 @@
         }
       }
     },
-    "The hub needs remote management turned on. OpenUsage uses https unless you type http://, which works only for this Mac, your local network, or Tailscale." : {
+    "The hub needs remote management turned on. SlimUsage uses https unless you type http://, which works only for this Mac, your local network, or Tailscale." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hub 需开启远程管理。OpenUsage 默认使用 https；手动输入 http:// 时仅支持本机、局域网或 Tailscale。"
+            "value" : "Hub 需开启远程管理。SlimUsage 默认使用 https；手动输入 http:// 时仅支持本机、局域网或 Tailscale。"
           }
         }
       }
@@ -3612,7 +3612,7 @@
         }
       }
     },
-    "The provider asked OpenUsage to wait before asking again." : {
+    "The provider asked SlimUsage to wait before asking again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -3742,7 +3742,7 @@
         }
       }
     },
-    "This account’s sign-in changed while OpenUsage was checking it. Try again." : {
+    "This account’s sign-in changed while SlimUsage was checking it. Try again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
@@ -4022,12 +4022,12 @@
         }
       }
     },
-    "Use https for %@. OpenUsage uses http only for a hub on this Mac, your local network, or Tailscale." : {
+    "Use https for %@. SlimUsage uses http only for a hub on this Mac, your local network, or Tailscale." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请为 %@ 使用 https。OpenUsage 仅对本机、局域网或 Tailscale 上的 Hub 使用 http。"
+            "value" : "请为 %@ 使用 https。SlimUsage 仅对本机、局域网或 Tailscale 上的 Hub 使用 http。"
           }
         }
       }
@@ -4292,12 +4292,12 @@
         }
       }
     },
-    "^[%lld login](inflect: true) OpenUsage doesn’t support yet" : {
+    "^[%lld login](inflect: true) SlimUsage doesn’t support yet" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "另有 %lld 个 OpenUsage 暂不支持的登录项"
+            "value" : "另有 %lld 个 SlimUsage 暂不支持的登录项"
           }
         }
       }
@@ -4442,12 +4442,12 @@
         }
       }
     },
-    "macOS is keeping OpenUsage from the CLIProxyAPI hub at %@. Allow OpenUsage under System Settings → Privacy & Security → Local Network." : {
+    "macOS is keeping SlimUsage from the CLIProxyAPI hub at %@. Allow SlimUsage under System Settings → Privacy & Security → Local Network." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macOS 阻止了 OpenUsage 访问 CLIProxyAPI Hub（%@）。请在“系统设置”→“隐私与安全性”→“本地网络”中允许 OpenUsage。"
+            "value" : "macOS 阻止了 SlimUsage 访问 CLIProxyAPI Hub（%@）。请在“系统设置”→“隐私与安全性”→“本地网络”中允许 SlimUsage。"
           }
         }
       }

@@ -52,7 +52,7 @@ final class AccountRemovalTests: XCTestCase {
         let keychainReason = try XCTUnwrap(SecCopyErrorMessageString(errSecInteractionNotAllowed, nil) as String?)
 
         XCTAssertThrowsError(try accounts.remove(account.id)) {
-            XCTAssertEqual($0.localizedDescription, "OpenUsage couldn't use its Keychain item for this account (\(keychainReason)).")
+            XCTAssertEqual($0.localizedDescription, "SlimUsage couldn't use its Keychain item for this account (\(keychainReason)).")
         }
         XCTAssertEqual(accounts.accounts.map(\.id), [account.id])
     }

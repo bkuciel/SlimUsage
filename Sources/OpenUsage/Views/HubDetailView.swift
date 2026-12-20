@@ -32,7 +32,7 @@ struct HubDetailView: View {
                             .cardSurface()
                         }
                         if unsupported > 0 {
-                            Text("^[\(unsupported) login](inflect: true) OpenUsage doesn’t support yet")
+                            Text("^[\(unsupported) login](inflect: true) SlimUsage doesn’t support yet")
                                 .font(.callout)
                                 .foregroundStyle(.secondary)
                                 .padding(.horizontal, 12)

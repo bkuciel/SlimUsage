@@ -11,6 +11,7 @@ struct DemoHTTPClient: HTTPClient {
 
 @MainActor
 final class DemoTelemetrySink: TelemetrySink {
+    func setEnabled(_ enabled: Bool) {}
     func capture(_ event: String, _ properties: [String: Any]) {}
     func flush() {}
 }

@@ -137,7 +137,7 @@ final class APIKeyV1FilesTests: XCTestCase {
         let http = acceptingHTTP()
 
         await APIKeyV1Files.importOnce(
-            into: store, defaults: isolatedDefaults(), home: home, http: http, bundleIdentifier: "com.robinebers.openusage.dev"
+            into: store, defaults: isolatedDefaults(), home: home, http: http, bundleIdentifier: "io.github.bkuciel.slimusage.dev"
         )
 
         XCTAssertTrue(store.accounts.isEmpty)

@@ -4,7 +4,7 @@ import Synchronization
 
 struct AntigravityCLI: Sendable {
     var root = URL.applicationSupportDirectory
-        .appending(path: Bundle.main.bundleIdentifier ?? "com.robinebers.openusage.dev")
+        .appending(path: Bundle.main.bundleIdentifier ?? "io.github.bkuciel.slimusage.dev")
         .appending(path: "Antigravity")
     var executable = Self.findExecutable()
     var loginTimeout: Duration = .seconds(600)
@@ -35,7 +35,7 @@ struct AntigravityCLI: Sendable {
             )
         } catch {
             AppLog.error(LogTag.auth("antigravity"), "could not create the private sign-in folder")
-            throw ProviderError.unavailable("OpenUsage couldn’t create a private Antigravity sign-in folder.")
+            throw ProviderError.unavailable("SlimUsage couldn’t create a private Antigravity sign-in folder.")
         }
     }
 
@@ -50,7 +50,7 @@ struct AntigravityCLI: Sendable {
                 return
             } catch {
                 AppLog.error(LogTag.auth("antigravity"), "could not remove the private sign-in folder")
-                throw ProviderError.unavailable("OpenUsage couldn’t remove the private Antigravity sign-in folder.")
+                throw ProviderError.unavailable("SlimUsage couldn’t remove the private Antigravity sign-in folder.")
             }
         }
     }

@@ -179,7 +179,7 @@ struct SettingsScreen: View {
             openURL(URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension?id=\(Bundle.main.bundleIdentifier!)")!)
             (NSApp.keyWindow as? MenuBarPanel)?.onDismiss?()
         } label: {
-            Text("Notifications are off for OpenUsage in \(Text("System Settings").foregroundColor(.accentColor)).")
+            Text("Notifications are off for SlimUsage in \(Text("System Settings").foregroundColor(.accentColor)).")
                 .font(.system(size: 11))
                 .foregroundStyle(Theme.notice)
                 .contentShape(Rectangle())
@@ -201,7 +201,7 @@ struct SettingsScreen: View {
                 get: { container.telemetry.isEnabled },
                 set: { container.telemetry.setEnabled($0) }
             )) {
-                titled("Help Make OpenUsage Better", info: "Share additional anonymous usage stats that tell the team where to improve.")
+                titled("Help Make SlimUsage Better", info: "Share an anonymous daily ping, account counts by provider, and crash reports. Nothing is sent while this is off.")
             }
         } header: {
             Text("Privacy")
@@ -218,24 +218,24 @@ struct SettingsScreen: View {
                         .foregroundStyle(.secondary)
                 }
             } label: {
-                titled("Terminal Helper", info: "Adds a global openusage command that prints the usage the app last fetched.")
+                titled("Terminal Helper", info: "Adds a global slimusage command that prints the usage the app last fetched.")
             }
         } header: {
             Text("Command Line")
         } footer: {
             if commandLineTool.status == .conflict {
-                SettingsNote(String(localized: "\(commandLineTool.destinationPath) already exists and wasn't installed by OpenUsage."))
+                SettingsNote(String(localized: "\(commandLineTool.destinationPath) already exists and wasn't installed by SlimUsage."))
             } else if let errorMessage = commandLineTool.errorMessage {
                 SettingsNote(errorMessage)
             } else if case .linkedToAnotherCopy = commandLineTool.status {
-                SettingsNote(String(localized: "\(commandLineTool.destinationPath) points at another copy of OpenUsage. Install points it at this one."))
+                SettingsNote(String(localized: "\(commandLineTool.destinationPath) points at another copy of SlimUsage. Install points it at this one."))
             }
         }
         Section {
             Picker(selection: $logLevel) {
                 ForEach(LogLevelSetting.allCases, id: \.self) { Text($0.label).tag($0) }
             } label: {
-                titled("Log Level", info: "How much detail OpenUsage writes to the macOS log. Choose Debug while you reproduce a problem.")
+                titled("Log Level", info: "How much detail SlimUsage writes to the macOS log. Choose Debug while you reproduce a problem.")
             }
         } header: {
             Text("Debug")

@@ -174,6 +174,8 @@ struct StubLogin: ProviderLogin {
 
 @MainActor
 final class RecordingTelemetrySink: TelemetrySink {
+    var enabledChanges: [Bool] = []
+    func setEnabled(_ enabled: Bool) { enabledChanges.append(enabled) }
     var events: [(name: String, properties: [String: Any])] = []
     func capture(_ event: String, _ properties: [String: Any]) { events.append((event, properties)) }
     func flush() {}

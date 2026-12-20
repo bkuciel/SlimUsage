@@ -129,15 +129,15 @@ struct PopoverFooter: View {
 
             Divider()
 
-            Link(destination: URL(string: "https://github.com/robinebers/openusage/issues/new/choose")!) {
+            Link(destination: URL(string: "https://github.com/bkuciel/SlimUsage/issues/new/choose")!) {
                 Label("Report an Issue…", systemImage: "ladybug")
             }
 
             Button { AboutPanel.present() } label: {
-                Label("About OpenUsage", systemImage: "info.circle")
+                Label("About SlimUsage", systemImage: "info.circle")
             }
             Button(role: .destructive) { NSApplication.shared.terminate(nil) } label: {
-                Label("Quit OpenUsage", systemImage: "power")
+                Label("Quit SlimUsage", systemImage: "power")
             }
             .keyboardShortcut("q")
         } label: {
@@ -172,7 +172,7 @@ struct PopoverFooter: View {
     /// The version over the refresh countdown, as 0.7 showed them.
     private var footerIdentity: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text("OpenUsage \(AppInfo.version)")
+            Text("SlimUsage \(AppInfo.version)")
             if !layout.displayGroups.isEmpty { nextUpdateButton }
             #if OPENUSAGE_DEVELOPMENT
             DemoDataLabel()

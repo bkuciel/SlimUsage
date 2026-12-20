@@ -135,7 +135,7 @@ final class ClaudeRequestCadenceTests: XCTestCase {
         let retryAt = Self.start.addingTimeInterval(1800)
         XCTAssertEqual(
             relaunched.stalenessHint(for: first.account.cardID),
-            "Claude asked OpenUsage to wait. Retrying at \(Formatters.compactClock(retryAt, now: clock.now))."
+            "Claude asked SlimUsage to wait. Retrying at \(Formatters.compactClock(retryAt, now: clock.now))."
         )
     }
 

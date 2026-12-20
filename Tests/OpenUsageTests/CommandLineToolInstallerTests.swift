@@ -12,7 +12,7 @@ final class CommandLineToolInstallerTests: XCTestCase {
     /// A bundled helper and the path its link goes to, in a folder of their own that the test removes.
     private func fixture() throws -> Fixture {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let source = root.appendingPathComponent("OpenUsage.app/Contents/Helpers/openusage")
+        let source = root.appendingPathComponent("SlimUsage.app/Contents/Helpers/slimusage")
         let destination = root.appendingPathComponent("bin/openusage")
         try FileManager.default.createDirectory(at: source.deletingLastPathComponent(), withIntermediateDirectories: true)
         try Data().write(to: source)
@@ -62,9 +62,9 @@ final class CommandLineToolInstallerTests: XCTestCase {
     }
 
     func testALinkFromAnotherCopyOfOpenUsageIsReplacedOnInstall() throws {
-        for other in ["Applications/OpenUsage.app", "Downloads/OpenUsage 0.7.16.app", "moved-away/OpenUsage.app"] {
+        for other in ["Applications/SlimUsage.app", "Downloads/SlimUsage 0.7.16.app", "moved-away/SlimUsage.app"] {
             let fixture = try fixture()
-            let otherHelper = fixture.root.appendingPathComponent("\(other)/Contents/Helpers/openusage").path
+            let otherHelper = fixture.root.appendingPathComponent("\(other)/Contents/Helpers/slimusage").path
             if !other.hasPrefix("moved-away") {
                 try FileManager.default.createDirectory(atPath: (otherHelper as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
                 try Data().write(to: URL(fileURLWithPath: otherHelper))
@@ -85,7 +85,7 @@ final class CommandLineToolInstallerTests: XCTestCase {
 
     func testAFailedInstallOverAnotherCopysLinkKeepsTheStatusAndReportsTheError() throws {
         let fixture = try fixture()
-        let otherHelper = fixture.root.appendingPathComponent("Applications/OpenUsage.app/Contents/Helpers/openusage").path
+        let otherHelper = fixture.root.appendingPathComponent("Applications/SlimUsage.app/Contents/Helpers/slimusage").path
         try makeBinDirectory(fixture)
         try FileManager.default.createSymbolicLink(atPath: fixture.destination, withDestinationPath: otherHelper)
         let installer = installer(fixture) { _, _, _ in .failure("x") }
@@ -105,7 +105,7 @@ final class CommandLineToolInstallerTests: XCTestCase {
              { try files.destinationOfSymbolicLink(atPath: fixture.destination) })
         }
         let cases = [
-            link(to: fixture.root.appendingPathComponent("Applications/Usage.app/Contents/Helpers/openusage").path),
+            link(to: fixture.root.appendingPathComponent("Applications/Usage.app/Contents/Helpers/slimusage").path),
             link(to: "/tmp/another-openusage"),
             ("foreign", { try Data("foreign".utf8).write(to: URL(fileURLWithPath: fixture.destination)) },
              { try String(contentsOfFile: fixture.destination, encoding: .utf8) })
@@ -127,15 +127,15 @@ final class CommandLineToolInstallerTests: XCTestCase {
 
     func testTheHelperRuleNamesOnlyOpenUsageBundles() {
         let helpers = [
-            "/Applications/OpenUsage.app/Contents/Helpers/openusage",
-            "/Users/me/Dev/openusage/dist/OpenUsage.app/Contents/Helpers/openusage",
-            "/Applications/OpenUsage Beta.app/Contents/Helpers/openusage"
+            "/Applications/SlimUsage.app/Contents/Helpers/slimusage",
+            "/Users/me/Dev/openusage/dist/SlimUsage.app/Contents/Helpers/slimusage",
+            "/Applications/SlimUsage Beta.app/Contents/Helpers/slimusage"
         ]
         let others = [
-            "/Applications/OpenUsage.app/Contents/MacOS/openusage",
-            "/Applications/Usage.app/Contents/Helpers/openusage",
+            "/Applications/SlimUsage.app/Contents/MacOS/openusage",
+            "/Applications/Usage.app/Contents/Helpers/slimusage",
             "/opt/homebrew/bin/openusage",
-            "Contents/Helpers/openusage"
+            "Contents/Helpers/slimusage"
         ]
         for path in helpers { XCTAssertTrue(CommandLineToolInstaller.isOpenUsageHelper(path), path) }
         for path in others { XCTAssertFalse(CommandLineToolInstaller.isOpenUsageHelper(path), path) }
@@ -144,8 +144,8 @@ final class CommandLineToolInstallerTests: XCTestCase {
     func testTheScriptLinksRefusesAnExistingPathOrAChangedLinkAndNeverWritesThroughAPlantedLink() throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent("open usage's \(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: root) }
-        let source = root.appendingPathComponent("OpenUsage.app/Contents/Helpers/openusage").path
-        let other = root.appendingPathComponent("Other OpenUsage.app/Contents/Helpers/openusage").path
+        let source = root.appendingPathComponent("SlimUsage.app/Contents/Helpers/slimusage").path
+        let other = root.appendingPathComponent("Other SlimUsage.app/Contents/Helpers/slimusage").path
         let destination = root.appendingPathComponent("bin/openusage").path
         try FileManager.default.createDirectory(atPath: (source as NSString).deletingLastPathComponent, withIntermediateDirectories: true)
         try Data().write(to: URL(fileURLWithPath: source))

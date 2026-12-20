@@ -15,7 +15,7 @@ struct OpenUsageCLI {
 
             let app = AppBundleLocator.locate()
             if arguments.showVersion {
-                print(app.version.map { "openusage \($0)" } ?? "openusage (development build)")
+                print(app.version.map { "slimusage \($0)" } ?? "slimusage (development build)")
                 return
             }
 
@@ -23,7 +23,7 @@ struct OpenUsageCLI {
                 warn("--force does nothing")
             }
             guard let defaults = UserDefaults(suiteName: app.bundleIdentifier) else {
-                fail("Could not open the OpenUsage settings domain.", code: 4)
+                fail("Could not open the SlimUsage settings domain.", code: 4)
             }
             var reader = try UsageReader(defaults, providerID: arguments.providerID)
             var reply: CLIRefreshWaiter.Reply?
@@ -38,11 +38,11 @@ struct OpenUsageCLI {
             FileHandle.standardOutput.write(result.data)
             FileHandle.standardOutput.write(Data("\n".utf8))
             if !result.hasSnapshots {
-                fail("nothing fetched yet; open OpenUsage and add, enable, or refresh an account", code: 4)
+                fail("nothing fetched yet; open SlimUsage and add, enable, or refresh an account", code: 4)
             }
             if !warnings.isEmpty { exit(5) }
         } catch CLIError.usage(let message) {
-            fail("\(message)\nRun 'openusage --help' for usage.", code: 2)
+            fail("\(message)\nRun 'slimusage --help' for usage.", code: 2)
         } catch UsageReaderError.unknownProvider(let providerID) {
             fail("Unknown provider: \(providerID)", code: 2)
         } catch {
@@ -56,8 +56,8 @@ struct OpenUsageCLI {
         guard !ids.isEmpty else { return [] }
         switch reply {
         case nil: return []
-        case .unavailable: return ["OpenUsage did not respond; make sure the app is running"]
-        case .timedOut: return ["timed out waiting for OpenUsage to refresh"]
+        case .unavailable: return ["SlimUsage did not respond; make sure the app is running"]
+        case .timedOut: return ["timed out waiting for SlimUsage to refresh"]
         case .done(let statuses):
             return ids.compactMap { id in
                 switch statuses[id] {
@@ -65,14 +65,14 @@ struct OpenUsageCLI {
                     return fetchedAt[id] == nil ? "\(id): no recent reading in the cache" : nil
                 case .rateLimited: return "\(id): waiting for the provider's rate limit to reset"
                 case .backedOff: return "\(id): waiting to retry after a failed refresh"
-                case .failed, nil: return "\(id): could not refresh; check the account in OpenUsage"
+                case .failed, nil: return "\(id): could not refresh; check the account in SlimUsage"
                 }
             }
         }
     }
 
     private static func warn(_ message: String) {
-        FileHandle.standardError.write(Data("openusage: \(message)\n".utf8))
+        FileHandle.standardError.write(Data("slimusage: \(message)\n".utf8))
     }
 
     private static func fail(_ message: String, code: Int32) -> Never {
@@ -81,7 +81,7 @@ struct OpenUsageCLI {
     }
 
     private static let help = """
-    Usage: openusage [provider] [--refresh]
+    Usage: slimusage [provider] [--refresh]
 
     Print cached usage as openusage.limits.v2 JSON. This command never signs in or launches the app.
 

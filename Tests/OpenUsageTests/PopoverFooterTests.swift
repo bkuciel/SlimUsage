@@ -24,7 +24,7 @@ final class PopoverFooterTests: QuietWindowTestCase {
                 return text.flatMap { text in frame.map { (text, $0) } }
             }
         }
-        let versionText = "OpenUsage \(AppInfo.version)"
+        let versionText = "SlimUsage \(AppInfo.version)"
         func frame(_ match: (String) -> Bool) -> NSRect? { labelled(in: host).first { match($0.text) }?.frame }
         try await waitUntil { frame { $0 == versionText } != nil && frame { $0.hasPrefix("Next update in") } != nil }
         let version = try XCTUnwrap(frame { $0 == versionText })
