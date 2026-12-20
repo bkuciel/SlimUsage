@@ -34,10 +34,10 @@ for binary in "$@"; do
     '\$s9OpenUsage[0-9]+(Demo|DevelopmentData)' \
     "$inspection_dir/symbols"
   assert_no_matches "$binary" 'data or controls' -Fqx \
-    -e 'com.robinebers.openusage.dev.demo' \
+    -e 'io.github.bkuciel.slimusage.dev.demo' \
     -e 'Sample Data' \
     -e 'Demo Data' \
-    -e 'OpenUsage Demo' \
+    -e 'SlimUsage Demo' \
     "$inspection_dir/strings"
   echo "==> no development demo in $(basename "$binary")"
 done

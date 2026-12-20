@@ -21,8 +21,22 @@ Each screenshot shows the same readings: Claude Session and Weekly, and Grok Wee
 - **Used or left:** bars and rings follow **Show Usage As**.
 - **Balances** and other readings without a limit stay as text.
 
-Homebrew and the releases page install the original app, without these styles. To get them, build this
-fork with Xcode installed:
+### Install SlimUsage
+
+Requires macOS 15 or later, on Apple Silicon or Intel.
+
+1. Download the DMG from the [latest release](https://github.com/bkuciel/SlimUsage/releases/latest), open
+   it, and drag SlimUsage to Applications.
+2. Open SlimUsage. macOS blocks it, because the app isn't notarized by Apple. Click **Done**.
+3. Go to **System Settings → Privacy & Security**, scroll down to the SlimUsage message, and click
+   **Open Anyway**. You do this once per version.
+
+SlimUsage doesn't update itself. To get a new version, download it and replace the old one. macOS may
+then ask for your login password so the new version can read your saved sign-ins.
+
+`brew install openusage` installs the original app, without these styles.
+
+To build it yourself instead, with Xcode installed:
 
 ```sh
 git clone https://github.com/bkuciel/SlimUsage.git

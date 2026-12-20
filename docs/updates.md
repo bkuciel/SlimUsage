@@ -23,5 +23,7 @@ The menu bar beta [keeps its layout separate from 0.8.1](menu-bar.md#upgrading-f
 
 ## Where updates come from
 
-SlimUsage has no releases or update feed yet, so it doesn't update itself. Build it from source to get
-new versions. The sections above describe what a release build does once a feed exists.
+SlimUsage has no update feed, so it doesn't update itself. Download new versions from the
+[releases page](https://github.com/bkuciel/SlimUsage/releases). They aren't notarized by Apple; see
+[Install SlimUsage](../README.md#install-slimusage). The sections above describe what a build does once a
+feed exists.
