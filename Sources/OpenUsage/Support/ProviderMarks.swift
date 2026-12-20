@@ -22,6 +22,11 @@ struct AccountBadge: View {
         return CGSize(width: text.count > 1 ? 9 : 5, height: 2.5)
     }
 
+    static func width(for text: String) -> CGFloat {
+        let font = NSFont.systemFont(ofSize: 6.5, weight: .heavy)
+        return max(8, ceil((text as NSString).size(withAttributes: [.font: font]).width) + 4)
+    }
+
     var body: some View {
         ZStack {
             Capsule().fill(Color.black)

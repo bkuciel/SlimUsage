@@ -12,6 +12,19 @@ You can also right-click a reading in All Usage and toggle **Show in Menu Bar**.
 A [unified reading](dashboard.md#unify-multiple-accounts) is checked if it’s selected on at
 least one account where it’s visible. Hidden readings keep their saved choices.
 
+## Style
+
+In **Settings → Display → Menu Bar**, choose how limits look. The default is **Percentages**.
+
+- **Bars.** Next to the icon, one under the other.
+- **Vertical Bars.** Next to the icon, side by side, filling from the bottom.
+- **Bars Below Icon.** Under a smaller icon.
+- **Rings.** Around the icon. The first reading is the outer ring.
+- **Stacked Rows.** Two accounts, one above the other, in the width of one.
+
+Bars and rings fill with what's used or left, following **Show Usage As**. Point at the menu bar item
+to see the exact values. Balances and other readings without a limit stay as text.
+
 ## Max Accounts Shown
 
 In **Settings → Display → Menu Bar**, choose **1** through **5** or **All**.

@@ -6,15 +6,23 @@ struct MenuBarContent: Equatable {
         let provider: Provider
         let label: String
         let value: String
+        /// How full the reading's bar or ring is, in whole percents like the text. Nil shows `value` instead.
+        var fraction: Double?
 
         var description: String { "\(provider.fullName) \(label) \(value)" }
     }
 
     var items: [Item] = []
+    var style: MenuBarStyle = .percentages
     var updateAvailable = false
     var availableWidth: CGFloat = .infinity
 
     var isEmpty: Bool { items.isEmpty }
+
+    /// The exact values behind bars and rings. Percentages already show them.
+    var toolTip: String? {
+        isEmpty || style == .percentages ? nil : items.map(\.description).joined(separator: "\n")
+    }
 
     var accessibilityText: String {
         let update = updateAvailable ? [String(localized: "Update available")] : []
@@ -52,7 +60,8 @@ enum MenuBarContentBuilder {
             let readings = account.lines.compactMap { line -> MenuBarContent.Item? in
                 guard line.isSelected(in: selected), include(line) else { return nil }
                 let data = line.data
-                return .init(id: line.id, provider: account.provider, label: data.title, value: data.menuBarValue)
+                return .init(id: line.id, provider: account.provider, label: data.title, value: data.menuBarValue,
+                             fraction: data.menuBarFraction)
             }
             guard !readings.isEmpty else { continue }
             items.append(contentsOf: readings)

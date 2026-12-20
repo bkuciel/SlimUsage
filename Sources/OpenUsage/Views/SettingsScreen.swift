@@ -109,6 +109,7 @@ struct SettingsScreen: View {
             }
         }
         Section("Menu Bar") {
+            picker("Style", selection: $layout.menuBarStyle, options: MenuBarStyle.allCases.map { ($0, $0.label) })
             picker("Max Accounts Shown", selection: $layout.menuBarLimit, options: MenuBarLimit.allCases.map { ($0, $0.label) })
             Toggle(isOn: $layout.menuBarPriorityOnly) {
                 titled("Show Priority Only", info: "Show only limits that need attention\nbased on your set thresholds.")

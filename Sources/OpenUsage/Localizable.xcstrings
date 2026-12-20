@@ -557,6 +557,26 @@
         }
       }
     },
+    "Bars" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "进度条"
+          }
+        }
+      }
+    },
+    "Bars Below Icon" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图标下方进度条"
+          }
+        }
+      }
+    },
     "BYOK" : {
       "shouldTranslate" : false
     },
@@ -2496,6 +2516,16 @@
         }
       }
     },
+    "Percentages" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "百分比"
+          }
+        }
+      }
+    },
     "Preparing sign-in…" : {
       "localizations" : {
         "zh-Hans" : {
@@ -2936,6 +2966,16 @@
         }
       }
     },
+    "Rings" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "圆环"
+          }
+        }
+      }
+    },
     "Running Out" : {
       "localizations" : {
         "zh-Hans" : {
@@ -3312,12 +3352,32 @@
         }
       }
     },
+    "Stacked Rows" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "堆叠行"
+          }
+        }
+      }
+    },
     "Status Page" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "状态页面"
+          }
+        }
+      }
+    },
+    "Style" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "样式"
           }
         }
       }
@@ -3998,6 +4058,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已用完"
+          }
+        }
+      }
+    },
+    "Vertical Bars" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "竖向进度条"
           }
         }
       }

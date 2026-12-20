@@ -15,6 +15,8 @@ struct LayoutState: Codable, Equatable {
     var menuBarAllLimitsByDefault: Set<String> = []
     var menuBarPriorityOnly = false
     var menuBarLimit: MenuBarLimit = .upToThree
+    /// Optional so layouts saved before styles existed still decode. Nil means percentages.
+    var menuBarStyle: MenuBarStyle?
     var providerOrder: [String] = []
     var metricOrderByProvider: [String: [String]] = [:]
     /// Accounts that already had their chance at a 0.7.x layout, so the user's later order is never replaced.

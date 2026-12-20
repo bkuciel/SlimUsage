@@ -94,38 +94,13 @@ private struct MenuBarTextStrip: View {
                     .frame(width: Layout.markSize, height: Layout.markSize)
             }
             ForEach(columns) { column in
-                HStack(spacing: Layout.markGap) {
-                    if let provider = column.mark { mark(provider) }
-                    VStack(alignment: .trailing, spacing: 0) {
-                        ForEach(column.items) { item in
-                            Text(item.value).fixedSize()
-                                .frame(height: column.items.count == 2 ? 10 : nil)
-                        }
-                    }
-                    .font(Font(column.font))
-                    .frame(width: column.width, alignment: .trailing)
-                }
-                .padding(.leading, column.gap)
+                MenuBarColumnView(column: column)
+                    .padding(.leading, column.gap)
             }
         }
         .foregroundStyle(.black)
         .lineLimit(1)
         .fixedSize()
         .compositingGroup()
-    }
-
-    private func mark(_ provider: Provider) -> some View {
-        let overhang = AccountBadge.overhang(for: provider.badge)
-        return Image(nsImage: ProviderMarks.image(for: provider.icon, side: Layout.markSize, inset: 0.04))
-            .renderingMode(.template)
-            .overlay(alignment: .bottomTrailing) {
-                if let badge = provider.badge {
-                    AccountBadge(text: badge)
-                        .offset(x: overhang.width, y: overhang.height)
-                }
-            }
-            .compositingGroup()
-            .padding(.trailing, overhang.width)
-            .padding(.vertical, overhang.height)
     }
 }

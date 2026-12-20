@@ -107,6 +107,12 @@ struct WidgetData: Hashable {
         return MetricFormatter.number(displayedValue, kind: kind, style: .tray, currencyCode: currencyCode)
     }
 
+    /// Nil when there's no limit to measure against, or the menu bar shows a balance.
+    var menuBarFraction: Double? {
+        guard hasMeterStyleToggle, !isGrantedBalance, let limit, limit > 0 else { return nil }
+        return (fraction * 100).rounded() / 100
+    }
+
     var unboundedDetail: String {
         unboundedFigures.joined(separator: " · ")
     }

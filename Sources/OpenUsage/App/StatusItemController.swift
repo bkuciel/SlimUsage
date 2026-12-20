@@ -259,6 +259,7 @@ final class StatusItemController: NSObject {
 
         mutating func show(_ content: MenuBarContent, on button: NSButton) {
             let labelChanged = shown?.items != content.items || shown?.updateAvailable != content.updateAvailable
+                || shown?.style != content.style
             show(content) { content in
                 button.image = MenuBarStripRenderer.image(for: content) ?? MenuBarStripRenderer.appIcon.copy() as? NSImage
             }
@@ -266,12 +267,13 @@ final class StatusItemController: NSObject {
                 let label = content.isEmpty && !content.updateAvailable ? nil : content.accessibilityText
                 button.image?.accessibilityDescription = label
                 button.setAccessibilityLabel(label)
+                button.toolTip = content.toolTip
             }
         }
 
         private func holdsLastFit(for content: MenuBarContent) -> Bool {
             guard let rejected, let shown, content.availableWidth <= rejected.budget,
-                  content.updateAvailable == shown.updateAvailable else { return false }
+                  content.updateAvailable == shown.updateAvailable, content.style == shown.style else { return false }
             if content.items == shown.items { return true }
             var retry = content
             retry.availableWidth = rejected.budget
@@ -331,7 +333,8 @@ final class StatusItemController: NSObject {
 
     private func showStrip() {
         let items = container.hideFromScreenShare.isConcealing ? [] : container.dataStore.menuBarItems(using: container.layout)
-        let content = MenuBarContent(items: items, updateAvailable: updater.availableUpdateVersion != nil,
+        let content = MenuBarContent(items: items, style: container.layout.menuBarStyle,
+                                     updateAvailable: updater.availableUpdateVersion != nil,
                                      availableWidth: stripGate.measuredWidth)
         if let button = statusItem.button { stripGate.show(content, on: button) }
     }

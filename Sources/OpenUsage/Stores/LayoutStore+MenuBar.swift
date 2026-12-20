@@ -9,6 +9,11 @@ extension LayoutStore {
         set { _ = edit { $0.menuBarLimit = newValue } }
     }
 
+    var menuBarStyle: MenuBarStyle {
+        get { state.menuBarStyle ?? .percentages }
+        set { _ = edit { $0.menuBarStyle = newValue } }
+    }
+
     /// Until customized, show the preferred readings this plan reports. Only fall back to a
     /// different reading when none are available. Dragging changes display order alone.
     func menuBarIDs(for account: DashboardAccount) -> Set<String> {
