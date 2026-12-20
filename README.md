@@ -1,5 +1,39 @@
 # OpenUsage
 
+## What's different in this fork
+
+This is an unofficial fork of [robinebers/openusage](https://github.com/robinebers/openusage). It adds
+compact menu bar styles, so your limits take up to two-thirds less space.
+
+Each screenshot shows the same readings: Claude Session and Weekly, and Grok Weekly.
+
+| Style | Menu bar | Width | How it looks |
+| --- | --- | --- | --- |
+| **Percentages (default)** | <img src="assets/menu-bar-styles/percentages.png" alt="28% over 4% for Claude, 54% for Grok" height="45"> | 101 pt | The original look |
+| **Bars** | <img src="assets/menu-bar-styles/bars.png" alt="Horizontal bars beside each icon" height="45"> | 74 pt | Bars beside the icon, one under the other |
+| **Vertical Bars** | <img src="assets/menu-bar-styles/vertical-bars.png" alt="Vertical bars beside each icon" height="45"> | 56 pt | Bars side by side, filling from the bottom |
+| **Bars Below Icon** | <img src="assets/menu-bar-styles/bars-below-icon.png" alt="Thin bars under each icon" height="45"> | 38 pt | Thin bars under a smaller icon |
+| **Rings** | <img src="assets/menu-bar-styles/rings.png" alt="Rings around each icon" height="45"> | 52 pt | The first reading is the outer ring |
+| **Stacked Rows** | <img src="assets/menu-bar-styles/stacked-rows.png" alt="Claude above Grok, each with bars" height="45"> | 32 pt | Two accounts in the width of one |
+
+- **Choose a style** in **Settings → Display → Menu Bar → Style**.
+- **See exact values** by pointing at the menu bar item.
+- **Used or left:** bars and rings follow **Show Usage As**.
+- **Balances** and other readings without a limit stay as text.
+
+Homebrew and the releases page install the original app, without these styles. To get them, build this
+fork with Xcode installed:
+
+```sh
+git clone https://github.com/bkuciel/openusage.git
+cd openusage
+./script/build_and_run.sh
+```
+
+More in [Menu bar → Style](docs/menu-bar.md#style).
+
+## About OpenUsage
+
 Track your AI coding subscriptions from the macOS menu bar.
 The dashboard opens above the current app’s windows.
 
